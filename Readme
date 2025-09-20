@@ -1,0 +1,55 @@
+# Clinic Booking System Database
+
+This project implements a normalized relational database (up to 3NF) for a Clinic Booking System using MySQL.
+
+## Features
+
+- **Patients**: Stores patient personal information.
+- **Doctors**: Stores doctor details and their specializations.
+- **Specializations**: Lists all medical specializations.
+- **Appointments**: Manages bookings between patients and doctors.
+- **Treatments**: Catalogs treatments and their costs.
+- **Appointment Treatments**: Supports many-to-many relationships between appointments and treatments.
+- **Payments**: Tracks payments for appointments.
+
+## Database Structure
+
+- **patients**: Patient records.
+- **specializations**: Medical specializations.
+- **doctors**: Doctor records, linked to specializations.
+- **appointments**: Bookings, linked to patients and doctors.
+- **treatments**: Treatment catalog.
+- **appointment_treatments**: Links treatments to appointments.
+- **payments**: Payment records for appointments.
+
+## How to Use
+
+1. **Setup MySQL Server**  
+   Ensure you have MySQL installed and running.
+
+2. **Run the SQL Script**  
+   Execute [`my_final_project.sql`](my_final_project.sql) in your MySQL client or command line:
+   ```sh
+   mysql -u your_username -p < my_final_project.sql
+   ```
+
+3. **Database Name**  
+   The database will be created as `clinic_booking`.
+
+## Table Relationships
+
+- Each **doctor** has one **specialization**.
+- Each **appointment** is for one **patient** and one **doctor**.
+- Each **appointment** can have multiple **treatments** (many-to-many).
+- Each **appointment** can have one **payment**.
+
+## Notes
+
+- All tables use InnoDB for transaction support and foreign key constraints.
+- The schema enforces data integrity with unique constraints and foreign keys.
+- The design is normalized up to Third Normal Form (3NF).
+
+## Author
+
+- Gardash Bey
+
